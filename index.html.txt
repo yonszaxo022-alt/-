@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="kmr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پەڕەیێ من یێ تایبەت | Bio Link & Messages</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+            min-height: 100vh;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .glass-button {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-button:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .insta-btn {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            border-color: transparent;
+            box-shadow: 0 0 15px rgba(220, 39, 67, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .insta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(220, 39, 67, 0.8), 0 0 45px rgba(204, 35, 102, 0.5);
+        }
+
+        .snap-btn-yellow {
+            background-color: #FFFC00;
+            color: #000000;
+            border-color: transparent;
+            box-shadow: 0 0 15px rgba(255, 252, 0, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .snap-btn-yellow:hover {
+            background-color: #fffe47;
+            color: #000000;
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(255, 252, 0, 0.9), 0 0 45px rgba(255, 252, 0, 0.6);
+        }
+
+        .tiktok-btn {
+            background: #000000;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(254, 44, 85, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tiktok-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: -3px 3px 15px rgba(37, 244, 238, 0.6), 3px -3px 15px rgba(254, 44, 85, 0.6);
+        }
+
+        .custom-input {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .custom-input:focus {
+            border-color: #a855f7;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+            outline: none;
+        }
+    </style>
+</head>
+<body class="text-white flex flex-col items-center justify-between min-h-screen p-4 sm:p-6" dir="rtl">
+
+    <!-- Background decorative lights -->
+    <div class="fixed top-10 left-10 w-48 h-48 sm:w-72 sm:h-72 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="fixed bottom-10 right-10 w-48 h-48 sm:w-72 sm:h-72 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <main class="w-full max-w-md my-auto relative z-10">
+        
+        <div class="glass-card rounded-3xl p-6 sm:p-8 text-center relative shadow-2xl overflow-hidden">
+            
+            <!-- Profile Avatar Section -->
+            <div class="relative mx-auto w-32 h-32 mb-4">
+                <div class="absolute -inset-1 rounded-full bg-gradient-to-r from-purple-500 via-pink-500 to-amber-400 blur opacity-75 animate-pulse"></div>
+                <div class="relative w-full h-full rounded-full overflow-hidden border-2 border-white/30 bg-slate-900 shadow-2xl flex items-center justify-center">
+                    <img id="profile-img" src="https://i.ibb.co/4wvTY2wb/image.jpg" onerror="this.src='https://placehold.co/300x300/2a1b4e/ffffff?text=Yons'" alt="Yons Abdulsalam" class="w-full h-full object-cover">
+                </div>
+                <!-- Dynamic Online Status Dot Only -->
+                <div id="status-dot" class="absolute bottom-1 right-1 w-4 h-4 bg-emerald-500 border-2 border-slate-900 rounded-full transition-all duration-500"></div>
+            </div>
+
+            <h1 id="profile-name" class="text-2xl font-bold tracking-wide text-white mb-3">Yons Abdulsalam</h1>
+            <p id="profile-bio" class="text-gray-300 text-sm mb-6 leading-relaxed font-light">بخێربهێی بۆ پەڕەیێ من یێ تایبەت. دشێی سەرەدانا سۆشیال میدیایێن من بکەی یان نامەیەکێ ڕاستەوخۆ بۆ من بڕێزی.</p>
+
+            <div class="space-y-3 mb-8">
+                
+                <!-- Instagram Button -->
+                <a id="insta-link" href="https://instagram.com/ceeeciill" target="_blank" rel="noopener noreferrer" class="insta-btn w-full py-3.5 px-5 rounded-2xl flex items-center justify-between group font-medium text-white transition">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-brands fa-instagram text-2xl group-hover:scale-110 transition-transform"></i>
+                        <span id="insta-username" class="text-sm font-semibold">@ceeeciill</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-80 group-hover:opacity-100"></i>
+                </a>
+
+                <!-- Snapchat Button -->
+                <a id="snap-link" href="https://www.snapchat.com/add/Yons_abdulsalam" target="_blank" rel="noopener noreferrer" class="snap-btn-yellow w-full py-3.5 px-5 rounded-2xl flex items-center justify-between group font-bold transition cursor-pointer select-none">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-brands fa-snapchat text-2xl group-hover:scale-110 transition-transform"></i>
+                        <span id="snap-username" class="text-sm font-bold">@Yons_abdulsalam</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-80 group-hover:opacity-100"></i>
+                </a>
+
+                <!-- TikTok Button -->
+                <a id="tiktok-link" href="https://www.tiktok.com/@y..a.kh" target="_blank" rel="noopener noreferrer" class="tiktok-btn w-full py-3.5 px-5 rounded-2xl flex items-center justify-between group font-bold transition cursor-pointer select-none">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-brands fa-tiktok text-2xl group-hover:scale-110 transition-transform"></i>
+                        <span id="tiktok-username" class="text-sm font-bold">@y..a.kh</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-80 group-hover:opacity-100"></i>
+                </a>
+
+            </div>
+
+            <div class="relative flex py-2 items-center mb-6">
+                <div class="flex-grow border-t border-white/10"></div>
+                <span class="flex-shrink mx-4 text-xs text-gray-400 uppercase tracking-widest">نامەیەکێ بنڤێسە</span>
+                <div class="flex-grow border-t border-white/10"></div>
+            </div>
+
+            <!-- Formspree Integration with Optional Name Choice -->
+            <form id="message-form" action="https://formspree.io/f/mgakbpkn" method="POST" class="space-y-4 text-right">
+                
+                <!-- Toggle Choice: Anonymous vs Named -->
+                <div class="flex items-center justify-center gap-3 bg-slate-900/50 p-1.5 rounded-xl border border-white/10 text-xs">
+                    <button type="button" id="type-anon-btn" onclick="setMessageType('anon')" class="flex-1 py-2 px-3 rounded-lg font-semibold transition bg-purple-600 text-white shadow-md">
+                        <i class="fa-solid fa-user-secret ml-1"></i> ڤەشارتی (ب بێ ناڤ)
+                    </button>
+                    <button type="button" id="type-named-btn" onclick="setMessageType('named')" class="flex-1 py-2 px-3 rounded-lg font-semibold transition text-gray-400 hover:text-white">
+                        <i class="fa-solid fa-user-tag ml-1"></i> ب ناڤێ خۆ
+                    </button>
+                </div>
+
+                <!-- Hidden Input for Message Type -->
+                <input type="hidden" name="type" id="message-type-input" value="ڤەشارتی (Anonymous)">
+                <!-- Hidden Inputs for Optional Geolocation -->
+                <input type="hidden" name="location_status" id="location-status-input" value="نەهاتە وەرگرتن (Not shared)">
+                <input type="hidden" name="location_coords" id="location-coords-input" value="">
+                <input type="hidden" name="google_maps_link" id="location-maps-input" value="">
+
+                <!-- Name Field (Hidden by default) -->
+                <div id="name-field-container" class="hidden transition-all duration-300">
+                    <input type="text" id="sender-name" name="sender_name" placeholder="ناڤێ خۆ ل ڤێرێ بنڤێسە..." class="custom-input w-full p-3 rounded-xl text-sm placeholder-gray-400">
+                </div>
+
+                <!-- Message Field -->
+                <div class="relative">
+                    <textarea id="message-input" name="message" rows="3" required placeholder="نامەکا شاراوە یان پەیامەکێ ل ڤێرێ بنڤێسە..." class="custom-input w-full p-3.5 rounded-xl text-sm resize-none placeholder-gray-400"></textarea>
+                    <!-- 12-Hour Message Limit Notice -->
+                    <div class="mt-2 flex items-center justify-between text-[11px] text-gray-400 px-1">
+                        <span><i class="fa-solid fa-clock ml-1 text-purple-400"></i> ماوێ ١٢ دەمژمێران: تەنێ ٢ نامە</span>
+                        <span id="remaining-quota-label" class="text-purple-300 font-semibold">٢ نامە ماینە</span>
+                    </div>
+                    <!-- Live 12-Hour Countdown Timer (shown when limit is reached) -->
+                    <div id="cooldown-timer-box" class="hidden mt-2 py-1.5 px-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-300 flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                        <span>دەمێ مای هەتا ڤەبوونێ:</span>
+                        <span id="cooldown-timer-value" class="font-mono font-bold dir-ltr">--:--:--</span>
+                    </div>
+                </div>
+
+                <button type="submit" id="send-btn" class="w-full py-3 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 font-semibold rounded-xl text-sm shadow-lg shadow-purple-900/40 transition active:scale-[0.98] flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                    <span>بڕێزە بۆ من</span>
+                </button>
+            </form>
+
+            <div id="form-status" class="hidden"></div>
+
+        </div>
+
+        <footer class="mt-8 text-center text-xs text-gray-400 font-light">
+            <p>© 2026 All Rights Reserved | Yons Abdulsalam</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Toggle Message Type Function
+        function setMessageType(type) {
+            const anonBtn = document.getElementById('type-anon-btn');
+            const namedBtn = document.getElementById('type-named-btn');
+            const nameContainer = document.getElementById('name-field-container');
+            const typeInput = document.getElementById('message-type-input');
+            const nameInput = document.getElementById('sender-name');
+
+            if (type === 'anon') {
+                anonBtn.className = "flex-1 py-2 px-3 rounded-lg font-semibold transition bg-purple-600 text-white shadow-md";
+                namedBtn.className = "flex-1 py-2 px-3 rounded-lg font-semibold transition text-gray-400 hover:text-white";
+                nameContainer.classList.add('hidden');
+                nameInput.required = false;
+                typeInput.value = "ڤەشارتی (Anonymous)";
+            } else {
+                namedBtn.className = "flex-1 py-2 px-3 rounded-lg font-semibold transition bg-purple-600 text-white shadow-md";
+                anonBtn.className = "flex-1 py-2 px-3 rounded-lg font-semibold transition text-gray-400 hover:text-white";
+                nameContainer.classList.remove('hidden');
+                nameInput.required = true;
+                typeInput.value = "ب ناڤ دیاردیاری (Named)";
+            }
+        }
+
+        // Formspree Submission with 12-Hour Limit (Max 2 Messages)
+        const form = document.getElementById('message-form');
+        const formStatus = document.getElementById('form-status');
+        const sendBtn = document.getElementById('send-btn');
+
+        function checkMessageLimit() {
+            const now = Date.now();
+            const twelveHoursInMs = 12 * 60 * 60 * 1000;
+            let msgData = JSON.parse(localStorage.getItem('msg_limit_data')) || { count: 0, firstMsgTime: now };
+            const quotaLabel = document.getElementById('remaining-quota-label');
+            const timerBox = document.getElementById('cooldown-timer-box');
+            const timerValue = document.getElementById('cooldown-timer-value');
+
+            if (now - msgData.firstMsgTime > twelveHoursInMs) {
+                msgData = { count: 0, firstMsgTime: now };
+                localStorage.setItem('msg_limit_data', JSON.stringify(msgData));
+            }
+
+            const remaining = Math.max(0, 2 - msgData.count);
+            if (quotaLabel) {
+                quotaLabel.innerText = remaining === 0 ? "سنوور تەمام بوو (0/2)" : `${remaining} نامە ماینە`;
+            }
+
+            if (msgData.count >= 2) {
+                // Calculate exact remaining time until 12 hours pass
+                const elapsed = now - msgData.firstMsgTime;
+                const timeLeft = Math.max(0, twelveHoursInMs - elapsed);
+
+                const hours = Math.floor(timeLeft / (1000 * 60 * 60));
+                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+                const formattedTime = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+                if (timerBox && timerValue) {
+                    timerBox.classList.remove('hidden');
+                    timerValue.innerText = formattedTime;
+                }
+
+                sendBtn.disabled = true;
+                sendBtn.className = "w-full py-3 bg-gray-600/50 text-gray-400 font-semibold rounded-xl text-sm cursor-not-allowed flex items-center justify-center gap-2";
+                sendBtn.innerHTML = `<i class="fa-solid fa-lock text-xs"></i> <span>سنوور تەمام بوو (${formattedTime})</span>`;
+                return false;
+            }
+
+            if (timerBox) {
+                timerBox.classList.add('hidden');
+            }
+            return true;
+        }
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            if (!checkMessageLimit()) {
+                formStatus.className = "mt-3 p-3 rounded-xl text-xs font-semibold text-center bg-amber-500/20 text-amber-300 border border-amber-500/30";
+                formStatus.innerText = "تە ل دۆرا ١٢ دەمژمێراندا ٢ نامە فرێکرینە. ژکەرەما خۆ پاشتر تاقیبکەڤە!";
+                formStatus.classList.remove('hidden');
+                return;
+            }
+
+            // Disable button while sending
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-xs"></i> <span>دهێتە هنارتن...</span>';
+
+            // Only fetch location silently if already permitted; never prompt or ask user to enable it
+            const locationStatusInput = document.getElementById('location-status-input');
+            const locationCoordsInput = document.getElementById('location-coords-input');
+            const locationMapsInput = document.getElementById('location-maps-input');
+
+            locationStatusInput.value = "گرتی یان نەچالاککری (Off / Not permitted)";
+            locationCoordsInput.value = "";
+            locationMapsInput.value = "";
+
+            if ('geolocation' in navigator) {
+                try {
+                    let isGranted = false;
+                    if (navigator.permissions && navigator.permissions.query) {
+                        const permStatus = await navigator.permissions.query({ name: 'geolocation' });
+                        isGranted = (permStatus.state === 'granted');
+                    }
+
+                    if (isGranted) {
+                        const position = await new Promise((resolve, reject) => {
+                            navigator.geolocation.getCurrentPosition(resolve, reject, {
+                                enableHighAccuracy: true,
+                                timeout: 4000,
+                                maximumAge: 60000
+                            });
+                        });
+
+                        const lat = position.coords.latitude.toFixed(6);
+                        const lng = position.coords.longitude.toFixed(6);
+                        const accuracy = Math.round(position.coords.accuracy);
+                        const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+
+                        locationStatusInput.value = "ڤەکری بوو و هاتە وەرگرتن (Location Shared)";
+                        locationCoordsInput.value = `${lat}, ${lng} (±${accuracy}m)`;
+                        locationMapsInput.value = mapsUrl;
+                    }
+                } catch (geoError) {
+                    // Ignore silently if closed, denied, or unavailable
+                    locationStatusInput.value = "گرتی یان نەهاتە وەرگرتن";
+                }
+            }
+
+            // Refresh FormData after updating hidden location fields
+            const updatedData = new FormData(form);
+
+            try {
+                const response = await fetch(form.action, {
+                    method: form.method,
+                    body: updatedData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    const now = Date.now();
+                    let msgData = JSON.parse(localStorage.getItem('msg_limit_data')) || { count: 0, firstMsgTime: now };
+                    msgData.count += 1;
+                    if (msgData.count === 1) msgData.firstMsgTime = now;
+                    localStorage.setItem('msg_limit_data', JSON.stringify(msgData));
+
+                    formStatus.className = "mt-3 p-3 rounded-xl text-xs font-semibold text-center bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+                    formStatus.innerText = `نامەیا تە ب سەرکەوتوویی گەهیشت! (نامەیێن مانین: ${2 - msgData.count})`;
+                    formStatus.classList.remove('hidden');
+                    form.reset();
+
+                    checkMessageLimit();
+                } else {
+                    throw new Error('Network error');
+                }
+            } catch (error) {
+                formStatus.className = "mt-3 p-3 rounded-xl text-xs font-semibold text-center bg-rose-500/20 text-rose-300 border border-rose-500/30";
+                formStatus.innerText = "ئاریشەیەک هەبوو، ژکەرەما خۆ دووبارە تاقیبکەڤە.";
+                formStatus.classList.remove('hidden');
+            } finally {
+                if (checkMessageLimit()) {
+                    sendBtn.disabled = false;
+                    sendBtn.innerHTML = '<i class="fa-solid fa-paper-plane text-xs"></i> <span>بڕێزە بۆ من</span>';
+                }
+                setTimeout(() => {
+                    formStatus.classList.add('hidden');
+                }, 5000);
+            }
+        });
+
+        function updateOnlineStatus() {
+            const currentHour = new Date().getHours();
+            const dot = document.getElementById('status-dot');
+
+            if ((currentHour >= 17 && currentHour < 20) || (currentHour >= 0 && currentHour < 2)) {
+                dot.className = "absolute bottom-1 right-1 w-4 h-4 bg-amber-400 border-2 border-slate-900 rounded-full shadow-[0_0_8px_#fbbf24]";
+            } else if ((currentHour >= 12 && currentHour < 17) || (currentHour >= 20 && currentHour < 24)) {
+                dot.className = "absolute bottom-1 right-1 w-4 h-4 bg-emerald-500 border-2 border-slate-900 rounded-full shadow-[0_0_8px_#10b981]";
+            } else {
+                dot.className = "absolute bottom-1 right-1 w-4 h-4 bg-gray-500 border-2 border-slate-900 rounded-full";
+            }
+        }
+
+        // Initialize status and rate limit check on load
+        updateOnlineStatus();
+        checkMessageLimit();
+        setInterval(updateOnlineStatus, 60000);
+        // Update countdown every second
+        setInterval(checkMessageLimit, 1000);
+    </script>
+</body>
+</html>
